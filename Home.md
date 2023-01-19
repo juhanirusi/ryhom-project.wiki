@@ -35,9 +35,3 @@ ryhom/
 manage.py
 requirements.txt # --> A list of Python packages required by the project
 ```
-
-### Database
-
-The project is configured to use PostgreSQL as its database management system
-
-## How To Use The Website?
