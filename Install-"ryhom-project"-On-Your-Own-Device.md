@@ -18,4 +18,35 @@ In order to install and make `ryhom-project` work on your own device, you need t
 
 > You can also make sure that Django has been installed properly by passing the pip command `django-admin --version` into the terminal. This should show the currently installed Django version number.
 
-5.
+5. **After you've made sure that Django is properly installed, create a database with PostgreSQL, give the database a name and your desired password. Write them down, if you can't remember them.**
+
+6. **Create an account at [MailTrap.io](https://mailtrap.io/home) and create a free email testing inbox that we're going to use for receiving emails.**
+
+7. **Check out the `SMPT Settings` -> `SMPT` section at your newly created email testing inbox in [MailTrap.io](https://mailtrap.io/home) and take note of these values in the SMPT section:**
+
+- host
+- username
+- password
+
+8. **Next, paste the template below into your newly created `.env` file and fill the variables with your personal info...**
+
+```python
+# Django
+SECRET_KEY='' # Insert your desired Django project's specific 50 character secret key
+DEBUG=True # LEAVE THIS AS IT IS
+IS_ADMIN_ENABLED=True # LEAVE THIS AS IT IS
+
+# PostgreSQL
+DATABASE_NAME=''
+DATABASE_USER=''
+DATABASE_PASSWORD=''
+DATABASE_HOST=''
+DATABASE_PORT=
+
+# Email Testing (Mailtrap.io)
+EMAIL_PORT=
+EMAIL_HOST_USER=''
+EMAIL_HOST_PASSWORD=''
+```
+
+9. 
