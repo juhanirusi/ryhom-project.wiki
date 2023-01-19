@@ -49,4 +49,12 @@ EMAIL_HOST_USER=''
 EMAIL_HOST_PASSWORD=''
 ```
 
-9. 
+9. Next, after you've filled the `.env` file with the correct inputs, let's create the database so that we can run our program, by opening the IDE terminal and writing the command `python manage.py makemigrations` into the terminal and running it
+
+> When you run it, the terminal should show you a big list of tables it'll create into your PostgreSQL database, if it doesn't, make sure that the PostgreSQL configurations in your `.env` file are correct!
+
+10. Then, run the command `python manage.py migrate` in the terminal to create the tables into your database.
+
+11. After creating the database, let's create a superuser (an admin) into our project, which we can use to control the Django admin UI. To create the superuser, run the command `python manage.py createsuperuser` and input your personal info that the IDE asks.
+
+12. Lastly, we can run the command `python manage.py runserver` and if all goes well, the IDE should tell us that the development server was started at a "http://127.0.0.1:8000/"
