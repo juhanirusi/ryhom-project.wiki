@@ -12,6 +12,7 @@ The project architecture is meant to **(MOSTLY)** comply with the structure laid
 
 ```python
 # STRUCTURE OF THE "ryhom-project" PROJECT
+
 ryhom-project
 config/ # --> The config root where we store the project-wide settings.
     settings/
