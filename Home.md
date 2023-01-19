@@ -8,7 +8,7 @@ As inspiration on how to make the project with the Django framework and as help 
 
 ## Project Architecture
 
-The project architecture is meant to **(MOSTLY)** comply with the structure laid out in the *Two Scoops Of Django* book. The reason to lay out the project this way is to make it look easier for developers and non-developers and even though I made this project myself, this structure makes it easier for other team members to work together in a same project.
+The project architecture is meant to **(MOSTLY)** comply with the structure laid out in the *Two Scoops Of Django* book. According to the book, the reason to lay out the project this way is to make it look easier for developers and non-developers and even though I made this project myself, this structure makes it easier for other team members to work together in a same project.
 
 ```python
 ryhom-project
