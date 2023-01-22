@@ -18,7 +18,7 @@ In order to install and make `ryhom-project` work on your own device, you need t
 
 > You can also make sure that Django has been installed properly by passing the pip command `django-admin --version` into the terminal. This should show the currently installed Django version number.
 
-5. **After you've made sure that Django is properly installed, create a database with PostgreSQL, give the database a name and your desired password. Write them down, if you can't remember them.**
+5. **After you've made sure that Django is properly installed, create a database with PostgreSQL, give the database a name and your desired password. WRITE THEM DOWN, IF YOU CAN'T REMEMBER THEM!**
 
 6. **Create an account at [MailTrap.io](https://mailtrap.io/home) and create a free email testing inbox that we're going to use for receiving emails.**
 
