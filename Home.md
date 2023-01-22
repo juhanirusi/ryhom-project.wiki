@@ -17,7 +17,7 @@ ryhom-project
 config/ # --> The config root where we store the project-wide settings.
     settings/
     __init__.py
-    .env # --> The .env file where you place your sensitive data like Django SECRET_KEY (YOU NEED TO CREATE IT YOURSELF!)
+    .env # --> The .env file where you place your sensitive data like Django SECRET_KEY
     asgi.py
     urls.py
     wsgi.py
