@@ -28,7 +28,7 @@ In order to install and make `ryhom-project` work on your own device, you need t
 - username
 - password
 
-8. **Create a file named `.env` inside the `config` folder.**
+8. **Create a file and name it as `.env` inside ryhom-project project's `config` folder.**
 
 9. **Next, paste the template below into your newly created `.env` file and fill the variables with your personal info...**
 
