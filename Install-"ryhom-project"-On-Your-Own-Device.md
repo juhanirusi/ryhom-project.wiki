@@ -4,7 +4,7 @@ In order to install and make `ryhom-project` work on your own device, you need t
 
 1. **Fork the repo and clone the project into your own local machine**
 
-2. **Open the project and create a virtual environment, so that the Python packages we'll install will live inside the virtual environment**
+2. **Open the project in a IDE of your choice (I've used VSCode for development myself) and create a virtual environment, so that the Python packages we'll install will live inside the virtual environment**
 
 > You create the virtual environment by opening the terminal of your IDE, and typing the `pip` command `python -m venv .venv` into the terminal and running it. This should create a `.venv` folder into your parent folder structure!
 
