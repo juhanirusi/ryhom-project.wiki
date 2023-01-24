@@ -6,7 +6,7 @@ The project consists of 13 main tables that define the structure of how our prog
 
 Before going into actual tables, let's walk thru a couple of fields we can reuse in our program, and how to reuse them. There's no point in writing some of the model fields to every single of our model's, so let's create a couple of abstract models that we can use in other models so they can inherit the fields of the parent model.
 
-The `abstract` keyword in the base models below mean that Django won't create a database table from these models. These models are just used as models that other models can inherit from
+The `abstract` keyword in the base models below mean that Django won't create a database table from these models. These models are just used as models that other models can inherit from.
 
 ```python
 class BaseAbstractModel(models.Model):
@@ -106,8 +106,8 @@ class Article(BaseAbstractModel): # 1
 The `ArticleComment` model stores the structure of our comment in the articles.
 
 1. The `ArticleComment` model takes `BaseCommentModel` as it's parameter, so we don't need to write the `uuid`, `author`, `comment`, `created` and `parent` fields to the `ArticleComment` model.
-2. The `article` field has a reference to `Article` model, meaning, which article the comment is made into
-3. The `likers` field stores the amount of likes a comment gets, and because a comment can have more than one like, it's a `ManyToMany` field
+2. The `article` field has a reference to `Article` model, meaning, which article the comment is made into.
+3. The `likers` field stores the amount of likes a comment gets, and because a comment can have more than one like, it's a `ManyToMany` field.
 
 ```python
 class ArticleComment(BaseCommentModel): # 1
@@ -122,7 +122,7 @@ The `Micropost` model stores the structure of our microposts where the writer ca
 1. The `Micropost` model takes `BaseAbstractModel` as it's parameter, so we don't need to write the `uuid`, `created` and `modified` fields to the model.
 2. The `author` field holds a reference to the micropost maker, or in other words, their account.
 3. The `tags` field holds a reference to the `Tag` model. The field is a `ManyToMany` field because an article can have multiple tags.
-4. The `likers` field stores the amount of likes a comment gets, therefore, it's a `ManyToMany` field
+4. The `likers` field stores the amount of likes a comment gets, therefore, it's a `ManyToMany` field.
 
 ```python
 class Micropost(BaseAbstractModel): # 1
@@ -139,9 +139,14 @@ class Micropost(BaseAbstractModel): # 1
 
 7. MicropostComment
 
+The `MicropostComment` model stores the structure of our comment in the microposts.
+
+1. The `MicropostComment` model takes `BaseCommentModel` as it's parameter, so we don't need to write the `uuid`, `author`, `comment`, `created` and `parent` fields to the `MicropostComment` model.
+2. The `post` field has a reference to `Micropost` model, meaning, which micropost the comment is made into.
+3. The `likers` field stores the amount of likes a comment gets, and because a comment can have more than one like, it's a `ManyToMany` field.
 
 ```python
-class MicropostComment(BaseCommentModel):
-    post = models.ForeignKey(Micropost)
-    likers = models.ManyToManyField(settings.AUTH_USER_MODEL, related_name='micropost_comment_likes')
+class MicropostComment(BaseCommentModel): # 1.
+    post = models.ForeignKey(Micropost) # 2
+    likers = models.ManyToManyField(settings.AUTH_USER_MODEL, related_name='micropost_comment_likes') # 3
 ```
