@@ -79,10 +79,11 @@ class Tag(models.Model):
 
 The `Articles` model stores the structure of our articles where the writer can give the article info like a title, summary of the articles contents and a relevant image.
 
-1. The `author` field holds a reference to the article writer, or in other words, their account.
-2. The `content` field is a rich text editor where the user can write the contents of the article.
-3. The `categories` field holds a reference to the `Category` model. The field is a `ManyToMany` field because an article can belong to multiple categories.
-4. The `tags` field holds a reference to the `Tag` model. The field is a `ManyToMany` field because an article can have multiple tags.
+1. The `Article` model takes `BaseAbstractModel` as it's parameter, so we don't need to write the `uuid`, `created` and `modified` fields to the `Article` model.
+2. The `author` field holds a reference to the article writer, or in other words, their account.
+3. The `content` field is a rich text editor where the user can write the contents of the article.
+4. The `categories` field holds a reference to the `Category` model. The field is a `ManyToMany` field because an article can belong to multiple categories.
+5. The `tags` field holds a reference to the `Tag` model. The field is a `ManyToMany` field because an article can have multiple tags.
 
 ```python
 class Article(BaseAbstractModel):
@@ -98,4 +99,18 @@ class Article(BaseAbstractModel):
     featured = models.BooleanField()
     status = models.CharField()
     slug = models.SlugField()
+```
+
+5. ArticleComment
+
+The `ArticleComment` model stores the structure of our comment in the articles.
+
+1. The `ArticleComment` model takes `BaseCommentModel` as it's parameter, so we don't need to write the `uuid`, `author`, `comment`, `created` and `parent` fields to the `ArticleComment` model.
+2. The `article` field has a reference to `Article` model, meaning, which article the comment is made into
+3. The `likers` field stores the amount of likes a comment gets, therefore, it's a `ManyToMany` field
+
+```python
+class ArticleComment(BaseCommentModel):
+    article = models.ForeignKey(Article, on_delete=models.CASCADE)
+    likers = models.ManyToManyField(settings.AUTH_USER_MODEL, related_name='article_comments_likes')
 ```
