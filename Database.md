@@ -86,15 +86,15 @@ The `Articles` model stores the structure of our articles where the writer can g
 5. The `tags` field holds a reference to the `Tag` model. The field is a `ManyToMany` field because an article can have multiple tags.
 
 ```python
-class Article(BaseAbstractModel):
+class Article(BaseAbstractModel): # 1
     title = models.CharField()
     summary = models.TextField()
-    author = models.ForeignKey(settings.AUTH_USER_MODEL)
+    author = models.ForeignKey(settings.AUTH_USER_MODEL) # 2
     image = models.ImageField()
     image_credit = models.CharField()
-    content = RichTextUploadingField()
-    categories = models.ManyToManyField(Category)
-    tags = models.ManyToManyField(Tag)
+    content = RichTextUploadingField() # 3
+    categories = models.ManyToManyField(Category) # 4
+    tags = models.ManyToManyField(Tag) # 5
     type = models.CharField()
     featured = models.BooleanField()
     status = models.CharField()
@@ -110,7 +110,30 @@ The `ArticleComment` model stores the structure of our comment in the articles.
 3. The `likers` field stores the amount of likes a comment gets, therefore, it's a `ManyToMany` field
 
 ```python
-class ArticleComment(BaseCommentModel):
-    article = models.ForeignKey(Article, on_delete=models.CASCADE)
-    likers = models.ManyToManyField(settings.AUTH_USER_MODEL, related_name='article_comments_likes')
+class ArticleComment(BaseCommentModel): # 1
+    article = models.ForeignKey(Article, on_delete=models.CASCADE) # 2
+    likers = models.ManyToManyField(settings.AUTH_USER_MODEL, related_name='article_comments_likes') # 3
+```
+
+6. Micropost
+
+```python
+class Micropost(BaseAbstractModel):
+    title = models.CharField()
+    author = models.ForeignKey(settings.AUTH_USER_MODEL)
+    image = models.ImageField()
+    image_credit = models.CharField()
+    content = models.TextField()
+    tags = models.ManyToManyField(Tag)
+    published = models.BooleanField()
+    slug = models.SlugField()
+    likers = models.ManyToManyField(settings.AUTH_USER_MODEL, related_name='micropost_likes')
+```
+
+7. MicropostComment
+
+```python
+class MicropostComment(BaseCommentModel):
+    post = models.ForeignKey(Micropost)
+    likers = models.ManyToManyField(settings.AUTH_USER_MODEL, related_name='micropost_comment_likes')
 ```
