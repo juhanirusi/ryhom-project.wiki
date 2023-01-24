@@ -1,0 +1,98 @@
+# Database
+
+The project consists of 13 main tables that define the structure of how our program stores and gets data from the database. Django also creates some tables to keep track of things, but we're not gonna get into them right here because they aren't relevant. So, let's go through the tables...
+
+## `BaseAbstractModel` & `BaseCommentModel`
+
+Before going into actual tables, let's walk thru a couple of fields we can reuse in our program, and how to reuse them. There's no point in writing some of the model fields to every single of our model's, so let's create a couple of abstract models that we can use in other models so they can inherit the fields of the parent model.
+
+The `abstract` keyword in the base models below mean that Django won't create a database table from these models. These models are just used as models that other models can inherit from
+
+```python
+class BaseAbstractModel(models.Model):
+    uuid = models.UUIDField()
+    created = models.DateTimeField()
+    modified = models.DateTimeField()
+
+    class Meta:
+        abstract = True
+
+class BaseCommentModel(models.Model):
+    uuid = models.UUIDField()
+    author = models.ForeignKey(settings.AUTH_USER_MODEL)
+    comment = models.TextField()
+    created = models.DateTimeField(auto_now_add=True, editable=False)
+    # Comments can have replies as well, so let's use the comment itself as a foreign key
+    parent = models.ForeignKey('self', related_name="replies")
+
+    class Meta:
+        abstract = True
+```
+
+## 1. Account
+
+The `Account` table stores the user accounts and relevant info about the user like their name, email address, profile image and other relevant info.
+
+```python
+class Account(AbstractBaseUser, PermissionsMixin):
+    uuid = models.UUIDField()
+    name = models.CharField()
+    username = models.CharField()
+    email = models.EmailField()
+    gender = models.CharField()
+    birthday = models.DateField()
+    bio = models.CharField()
+    profile_image = models.ImageField()
+    website = models.URLField()
+    date_joined = models.DateTimeField()
+    is_active = models.BooleanField()
+    is_staff = models.BooleanField()
+    slug = models.SlugField()
+```
+
+## 2. Category
+
+The `Category` table will help us categorize the different posts we have in our database. The category table also contains a field called `parent`, which helps us make subcategories that allows to categorize the posts in our database even further.
+
+```python
+class Category(models.Model):
+    name = models.CharField()
+    icon = models.ImageField()
+    description = models.TextField()
+    slug = models.SlugField()
+    parent = models.ForeignKey('self', related_name='sub_categories')
+```
+
+## 3. Tags
+
+The `Tags` table will help us "categorize" our posts even further than categories itself can. Tags will be especially helpful in grouping the posts based on similar details that categories are too general for.
+
+```python
+class Tag(models.Model):
+    name = models.CharField()
+    icon = models.ImageField()
+    description = models.TextField()
+    slug = models.SlugField()
+```
+
+
+
+
+
+. Articles
+
+```python
+class Article(BaseAbstractModel):
+    title = models.CharField()
+    summary = models.TextField()
+    author = models.ForeignKey(settings.AUTH_USER_MODEL)
+    image = models.ImageField()
+    image_credit = models.CharField()
+    content = RichTextUploadingField()
+    categories = models.ManyToManyField(Category)
+    tags = models.ManyToManyField(Tag)
+    type = models.CharField()
+    featured = models.BooleanField()
+    status = models.CharField()
+    slug = models.SlugField()
+```
