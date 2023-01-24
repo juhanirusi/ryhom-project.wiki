@@ -101,7 +101,7 @@ class Article(BaseAbstractModel):
     slug = models.SlugField()
 ```
 
-5. ArticleComment
+## 5. ArticleComment
 
 The `ArticleComment` model stores the structure of our comment in the articles.
 
