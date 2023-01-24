@@ -1,6 +1,6 @@
 # Database
 
-The project consists of 5 main tables that define the structure of how our program stores and gets data from the database. Django also creates some tables to keep track of things, but we're not gonna get into them right here because they aren't relevant. So, let's go through the tables...
+The project consists of 7 main tables that define the structure of how our program stores and gets data from the database. Django also creates some tables to keep track of things, but we're not gonna get into them right here because they aren't relevant. So, let's go through the tables...
 
 ## `BaseAbstractModel` & `BaseCommentModel`
 
@@ -115,7 +115,7 @@ class ArticleComment(BaseCommentModel): # 1
     likers = models.ManyToManyField(settings.AUTH_USER_MODEL, related_name='article_comments_likes') # 3
 ```
 
-6. Micropost
+## 6. Micropost
 
 The `Micropost` model stores the structure of our microposts where the writer can give the micropost info like a title, a image that is the centerpiece of a micropost.
 
@@ -137,7 +137,7 @@ class Micropost(BaseAbstractModel): # 1
     likers = models.ManyToManyField(settings.AUTH_USER_MODEL, related_name='micropost_likes') # 4
 ```
 
-7. MicropostComment
+## 7. MicropostComment
 
 The `MicropostComment` model stores the structure of our comment in the microposts.
 
