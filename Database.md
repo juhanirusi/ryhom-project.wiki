@@ -1,6 +1,6 @@
 # Database
 
-The project consists of 13 main tables that define the structure of how our program stores and gets data from the database. Django also creates some tables to keep track of things, but we're not gonna get into them right here because they aren't relevant. So, let's go through the tables...
+The project consists of 5 main tables that define the structure of how our program stores and gets data from the database. Django also creates some tables to keep track of things, but we're not gonna get into them right here because they aren't relevant. So, let's go through the tables...
 
 ## `BaseAbstractModel` & `BaseCommentModel`
 
