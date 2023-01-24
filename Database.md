@@ -75,11 +75,14 @@ class Tag(models.Model):
     slug = models.SlugField()
 ```
 
+## 4. Articles
 
+The `Articles` model stores the structure of our articles where the writer can give the article info like a title, summary of the articles contents and a relevant image.
 
-
-
-. Articles
+1. The `author` field holds a reference to the article writer, or in other words, their account.
+2. The `content` field is a rich text editor where the user can write the contents of the article.
+3. The `categories` field holds a reference to the `Category` model. The field is a `ManyToMany` field because an article can belong to multiple categories.
+4. The `tags` field holds a reference to the `Tag` model. The field is a `ManyToMany` field because an article can have multiple tags.
 
 ```python
 class Article(BaseAbstractModel):
