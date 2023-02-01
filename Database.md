@@ -2,9 +2,9 @@
 
 The project uses PostgreSQL as it's database engine right from the start. The reason to use the same database engine both in development and production instead of relying on SQLite that Django uses by default are as follows:
 
-1. **We can't examine an exact copy of production data locally**, so when our production database is different from our local development database, we can't grab an exact copy of our production database to examine data locally.
+1. **We can't examine an exact copy of production data locally**, *so when our production database is different from our local development database, we can't grab an exact copy of our production database to examine data locally.*
 
-2. **Different databases have different field types/constraints**, which means that different databases handle type casting of field data differently. Django's ORM attempts to accommodate those differences, but there's only so much that it can do.
+2. **Different databases have different field types/constraints**, *which means that different databases handle type casting of field data differently. Django's ORM attempts to accommodate those differences, but there's only so much that it can do.*
 
 ***
 
