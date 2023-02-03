@@ -61,4 +61,4 @@ EMAIL_HOST_PASSWORD=''
 
 12. **After creating the database, let's create a superuser (an admin) into our project, which we can use to control the Django admin UI. To create the superuser, run the command `python manage.py createsuperuser` and input your personal info that the IDE asks.**
 
-13. **Lastly, we can run the command `python manage.py runserver` and if all goes well, the IDE should tell us that the development server was started at a "http://127.0.0.1:8000/"**
+13. **Lastly, we can run the command `python manage.py runserver` and if all goes well 🤞, the IDE should tell us that the development server was started at a "http://127.0.0.1:8000/"**
