@@ -53,9 +53,11 @@ EMAIL_HOST_PASSWORD=''
 
 10. **Next, after you've filled the `.env` file with the correct inputs, let's create the database so that we can run our program, by opening the IDE terminal and writing the command `python manage.py makemigrations` into the terminal and running it.**
 
-> When you run it, the terminal should show you a big list of tables it'll create into your PostgreSQL database, if it doesn't, make sure that the PostgreSQL configurations in your `.env` file are correct!
+> When you run it, the terminal should show you a message saying *"No changes detected"*, if it doesn't, make sure that the PostgreSQL configurations in your `.env` file are correct!
 
 11. **Then, run the command `python manage.py migrate` in the terminal to create the tables into your database.**
+
+> To make sure that the tables were created, go to your PostgresSQL database and refresh the database to see the changes!
 
 12. **After creating the database, let's create a superuser (an admin) into our project, which we can use to control the Django admin UI. To create the superuser, run the command `python manage.py createsuperuser` and input your personal info that the IDE asks.**
 
