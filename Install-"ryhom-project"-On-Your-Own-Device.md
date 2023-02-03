@@ -34,9 +34,9 @@ In order to install and make `ryhom-project` work on your own device, you need t
 
 ```python
 # Django
-SECRET_KEY='' # Insert your desired Django project's specific 50 character secret key
-DEBUG=True # LEAVE THIS AS IT IS
-IS_ADMIN_ENABLED=True # LEAVE THIS AS IT IS
+SECRET_KEY='Insert your desired Django project's specific 50 character secret key here'
+DEBUG=True
+IS_ADMIN_ENABLED=True
 
 # PostgreSQL
 DATABASE_NAME=''
